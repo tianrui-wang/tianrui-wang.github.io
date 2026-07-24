@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Tianrui Wang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #fdfdfc; color: #222; font-family: 'Source Sans 3', 'Helvetica Neue', sans-serif; }
+    a { color: var(--accent, #1a6ea8); text-decoration: none; }
+    a:hover { color: #12496f; text-decoration: underline; }
+  </style>
+</helmet>
+<div style="max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; font-size: 16px; line-height: 1.55;">
+  <div style="display: flex; gap: 36px; align-items: flex-start; flex-wrap: wrap;">
+    <div style="flex: 1 1 420px; min-width: 300px;">
+      <h1 style="font-size: 34px; font-weight: 700; margin: 0 0 14px; letter-spacing: -0.01em;">Tianrui Wang</h1>
+      <p style="margin: 0 0 12px;">I am an incoming M.S. student in Computer Science at <span style="font-weight: 600;">UT Austin</span>. I work on robot learning, with a focus on manipulation policies, synthetic data generation, and making foundation-model training and inference fast.</p>
+      <p style="margin: 0 0 12px;">I completed my B.A. in Computer Science and Mathematics at <span style="font-weight: 600;">Cornell University</span>, where I was a research assistant in the GRILL Lab advised by <a href="https://kuanfang.github.io/">Prof. Kuan Fang</a>. I am currently a robot learning engineer intern at deepreach-ai, building perception for egocentric hand-tracking data engines.</p>
+      <div style="display: flex; gap: 18px; margin-top: 18px; font-size: 15px;">
+        <a href="mailto:terrywang300@gmail.com">Email</a>
+        <a href="assets/cv.pdf">CV</a>
+        <a href="https://linkedin.com/in/tianruiwang">LinkedIn</a>
+      </div>
+    </div>
+    <div style="flex: 0 0 auto;">
+      <image-slot id="profile-photo" shape="circle" style="width: 190px; height: 190px;" src="assets/profile.png" placeholder="profile photo"></image-slot>
+    </div>
+  </div>
+
+  <h2 style="font-size: 22px; font-weight: 700; margin: 52px 0 6px; border-bottom: 1px solid #e4e2dd; padding-bottom: 8px;">Research</h2>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid #f0eee9; flex-wrap: wrap;">
+    <sc-if value="{{ showTeasers }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 0 auto;">
+        <image-slot id="teaser-pps" shape="rounded" radius="8" style="width: 216px; height: 138px;" src="assets/teaser-pps.png" placeholder="teaser: proxy policy steering"></image-slot>
+      </div>
+    </sc-if>
+    <div style="flex: 1 1 380px; min-width: 280px;">
+      <div style="font-size: 17px; font-weight: 700; line-height: 1.35;"><a href="https://proxy-policy-steering.github.io/">Proxy Policy Steering: Inference-Time Adaptation of Robotic Foundation Models</a></div>
+      <div style="margin-top: 4px; color: #444;">Chuanruo Ning*, <span style="font-weight: 600;">Tianrui Wang*</span>, Kuan Fang</div>
+      <div style="margin-top: 3px; color: #777; font-style: italic;">Under review, CoRL 2026 &middot; *co-first author</div>
+      <p style="margin: 8px 0 6px; color: #333;">Lightweight proxy policies steer a frozen flow-matching VLA at inference time, adapting it to new tasks while keeping the base model&rsquo;s priors and recovery behaviors. This gives large gains over fine-tuning on long-horizon, precise manipulation.</p>
+      <div style="display: flex; gap: 14px; font-size: 14px;">
+        <a href="https://proxy-policy-steering.github.io/">project page</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid #f0eee9; flex-wrap: wrap;">
+    <sc-if value="{{ showTeasers }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 0 auto;">
+        <video src="https://cordex-grasp.github.io/assets/videos_v2/dataset.m4v" poster="assets/teaser-cordex.png" preload="auto" ref="{{ cordexVideoRef }}" loop="{{ true }}" playsInline="{{ true }}" style="width: 216px; height: 138px; object-fit: cover; border-radius: 8px; display: block; background: #3c3c3c;"></video>
+      </div>
+    </sc-if>
+    <div style="flex: 1 1 380px; min-width: 280px;">
+      <div style="font-size: 17px; font-weight: 700; line-height: 1.35;"><a href="https://cordex-grasp.github.io/">Generate, Transfer, Adapt: Learning Functional Dexterous Grasping from a Single Human Demonstration</a></div>
+      <div style="margin-top: 4px; color: #444;">Xingyi He, Adhitya Polavaram, Yunhao Cao, Om Deshmukh, <span style="font-weight: 600;">Tianrui Wang</span>, Xiaowei Zhou, Kuan Fang</div>
+      <div style="margin-top: 3px; color: #777; font-style: italic;">ICRA 2026</div>
+      <p style="margin: 8px 0 6px; color: #333;">CorDex learns functional dexterous grasps of novel objects from a single human demonstration: a correspondence-based data engine generates, transfers, and adapts grasps into large-scale synthetic training data, and a multimodal network fuses visual and geometric cues to predict grasps that transfer to real robots.</p>
+      <div style="display: flex; gap: 14px; font-size: 14px;">
+        <a href="https://cordex-grasp.github.io/">project page</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-size: 22px; font-weight: 700; margin: 48px 0 6px; border-bottom: 1px solid #e4e2dd; padding-bottom: 8px;">Projects</h2>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid #f0eee9; flex-wrap: wrap;">
+    <sc-if value="{{ showTeasers }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 0 auto;">
+        <video src="assets/teaser-deepreach.mp4" ref="{{ deepreachVideoRef }}" loop="{{ true }}" playsInline="{{ true }}" style="width: 216px; height: 138px; object-fit: cover; border-radius: 8px; display: block; background: #eee;"></video>
+      </div>
+    </sc-if>
+    <div style="flex: 1 1 380px; min-width: 280px;">
+      <div style="font-size: 17px; font-weight: 700; line-height: 1.35;">Egocentric Hand Pose &amp; Camera Trajectory from Monocular RGB</div>
+      <div style="margin-top: 3px; color: #777; font-style: italic;">Internship, deepreach-ai &middot; 2026</div>
+      <p style="margin: 8px 0 6px; color: #333;">A data engine that recovers metric 3D hand pose and camera trajectory from monocular egocentric video, labeling thousands of hours of footage for manipulation-policy training. Reaches 8.6&thinsp;mm hand PA-MPJPE and sub-degree camera pose on HOT3D.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid #f0eee9; flex-wrap: wrap;">
+    <sc-if value="{{ showTeasers }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 0 auto;">
+        <image-slot id="teaser-matmul" shape="rounded" radius="8" style="width: 216px; height: 138px;" src="assets/docx/image8.png" fit="contain" placeholder="teaser: GPU matmul"></image-slot>
+      </div>
+    </sc-if>
+    <div style="flex: 1 1 380px; min-width: 280px;">
+      <div style="font-size: 17px; font-weight: 700; line-height: 1.35;">High-Performance Matrix Multiplication on CPU and GPU</div>
+      <div style="margin-top: 3px; color: #777; font-style: italic;">Course project &middot; 2024</div>
+      <p style="margin: 8px 0 6px; color: #333;">Hand-written AVX-512 kernel on Intel Emerald Rapids trailing only BLAS, and a CUDA matmul on an A100 reaching ~90% of cuBLAS via coalescing, shared-memory tiling, double buffering, and autotuning.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid #f0eee9; flex-wrap: wrap;">
+    <sc-if value="{{ showTeasers }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 0 auto;">
+        <image-slot id="teaser-cassie" shape="rounded" radius="8" style="width: 216px; height: 138px;" src="assets/cassie.png" placeholder="teaser: Cassie biped"></image-slot>
+      </div>
+    </sc-if>
+    <div style="flex: 1 1 380px; min-width: 280px;">
+      <div style="font-size: 17px; font-weight: 700; line-height: 1.35;">Reinforcement Learning for Dynamic Bipedal Locomotion</div>
+      <div style="margin-top: 3px; color: #777; font-style: italic;">Course project &middot; 2025</div>
+      <p style="margin: 8px 0 6px; color: #333;">Robust standing and walking policies on the biped Cassie via RL with dynamics randomization and reward shaping.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start; padding: 22px 0; flex-wrap: wrap;">
+    <sc-if value="{{ showTeasers }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 0 auto;">
+        <image-slot id="teaser-roboboat" shape="rounded" radius="8" style="width: 216px; height: 138px; background: #fff;" src="https://www.cornellautoboat.com/CUAB_Logo.png" fit="contain" placeholder="teaser: RoboBoat"></image-slot>
+      </div>
+    </sc-if>
+    <div style="flex: 1 1 380px; min-width: 280px;">
+      <div style="font-size: 17px; font-weight: 700; line-height: 1.35;">Cornell Autonomous Boat Team</div>
+      <div style="margin-top: 3px; color: #777; font-style: italic;">RoboBoat &middot; 5th worldwide, 1st in the U.S. &middot; 2025&ndash;2026</div>
+      <p style="margin: 8px 0 6px; color: #333;">ROS2/Nav2 collision-avoidance module with real-time A* replanning around buoys via a vision-fed costmap.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 56px; color: #999; font-size: 13px; text-align: center;">Tianrui Wang &middot; terrywang300@gmail.com</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#1a6ea8&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#1a6ea8&quot;, &quot;#8a2f2b&quot;, &quot;#2f6b3a&quot;, &quot;#5b4a9e&quot;], &quot;section&quot;: &quot;Style&quot;}, &quot;showTeasers&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Layout&quot;}}">
+class Component extends DCLogic {
+  applyAccent() {
+    document.body.style.setProperty('--accent', this.props.accentColor ?? '#1a6ea8');
+  }
+  cordexVideoRef = (el) => {
+    if (el) { el.muted = true; el.autoplay = true; el.play().catch(() => {}); }
+  };
+  deepreachVideoRef = (el) => {
+    if (el) { el.muted = true; el.autoplay = true; el.play().catch(() => {}); }
+  };
+  componentDidMount() { this.applyAccent(); }
+  componentDidUpdate() { this.applyAccent(); }
+  renderVals() {
+    return { showTeasers: this.props.showTeasers ?? true, cordexVideoRef: this.cordexVideoRef, deepreachVideoRef: this.deepreachVideoRef };
+  }
+}
+</script>
+</body>
+</html>
